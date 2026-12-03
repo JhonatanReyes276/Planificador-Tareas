@@ -70,7 +70,7 @@ class TaskManager {
         const fechaFormateada = this.formatearFecha(limite);
 
         return `
-            <div class="row g-4 align-items-center mb-3" data-task-id="${id}">
+            <div class="row g-3 align-items-center mb-3" data-task-id="${id}">
                 <div class="col-12 col-md-8">
                     <div class="card text-bg-dark">
                         <h5 class="card-header">Tarea ${id}</h5>
@@ -78,15 +78,15 @@ class TaskManager {
                             <h5 class="card-title">${nombre}</h5>
                             <p class="card-text mb-1"><strong>Descripción:</strong> ${descripcion}</p>
                             <p class="card-text mb-1"><strong>Límite de realización:</strong> ${fechaFormateada}</p>
-                            <p class="card-text mb-0 estado-texto"><strong>Estado:</strong> ${estado}</p>
+                            <p class="card-text mb-0 estado-texto"><strong>Estado:</strong> <strong>${estado}</strong></p>
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-4 d-flex justify-content-center align-items-center gap-2 mt-3 mt-md-0">
-                    <button type="button" class="done-button btn btn-success w-100">
+                <div class="col-12 col-md-4 d-flex justify-content-center align-items-center gap-2 mt-2 mt-md-0">
+                    <button type="button" class="done-button btn btn-success btn-sm">
                         Finalizada
                     </button>
-                    <button type="button" class="delete-button btn btn-danger w-100" data-task-id="${id}">
+                    <button type="button" class="delete-button btn btn-danger btn-sm" data-task-id="${id}">
                         Eliminar
                     </button>
                 </div>
