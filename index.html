@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planificador de Tareas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Oswald:wght@200..700&display=swap"
+        rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
@@ -17,21 +17,20 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#planificador">
-                <span class="titulo">Planificador de Tareas</span>
-            </a>
-        </div>
-    </nav>
-
     <main>
-        <section id="planificador">
-            <div class="row g-4">
+        <header class="titulo-header text-center py-4 mb-2">
+            <span class="badge-subtitulo">Planificador de Tareas</span>
+            <h1 class="nombre">PlanA</h1>
+            <div class="linea-decorativa"></div>
+            <p class="subtitulo">Organiza tu día a día con eficiencia</p>
+        </header>
+
+        <section id="planificador" class="container-fluid py-4 px-3 px-lg-5">
+            <div class="row g-4 align-items-start">
                 <div class="col-12 col-lg-6">
-                    <form id="formulario" class="py-4 px-4" novalidate>
+                    <form id="formulario" class="p-4" novalidate>
                         <div class="mb-3">
-                            <h4 class="titulo-bloque">Nueva tarea</h4>
+                            <h4 class="titulo-formulario">Nueva tarea</h4>
                             <div id="alerta" class="alert alert-danger d-none alert-dismissible fade show" role="alert">
                                 <strong id="mensajeAlerta">Por favor, completa todos los campos correctamente.</strong>
                                 <button type="button" class="btn-close" onclick="ocultarAlerta()"></button>
@@ -59,30 +58,67 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-dark border-light">Agregar tarea</button>
+                        <button type="submit" class="btn btn-agregar">Agregar tarea</button>
                     </form>
 
-                    <div class="container">
-                        <div class="col-12 col-lg-6 px-3 mb-3">
-                            <h4>Tareas finalizadas</h4>
-                            <ol class="list-group list-group-numbered" id="listaFinalizadas">
-                        
-                            </ol>
-                        </div>
+                    <div class="mt-4">
+                        <h4>Tareas finalizadas</h4>
+                        <ol class="list-group list-group-numbered" id="listaFinalizadas">
+
+                        </ol>
                     </div>
                 </div>
 
-                <div class="col-12 col-lg-6 py-4 px-5">
-                    <div class="container bg-light text-dark rounded-4 pb-5">
-                        <h4 class="mb-3 py-3">Lista de tareas vigentes</h4>
+                <div class="col-12 col-lg-6">
+                    <div class="contenedor-tareas-vigentes p-4 pb-5">
+                        <h4 class="mb-3">Lista de tareas vigentes</h4>
                         <div id="tarjetas">
-                        
+
                         </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+    <footer class="footer mt-5">
+        <div class="container-fluid px-3 px-lg-5 py-3">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                <span class="footer-copy">©Jhonatan Reyes, 2026</span>
+
+                <div class="d-flex align-items-center gap-2">
+                    <a href="https://github.com/JhonatanReyes276" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-sm footer-btn" aria-label="GitHub">
+                        <i class="bi bi-github me-1"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/jhonatan-david-reyes-rubio/" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-sm footer-btn" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin me-1"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalEliminarTarea" tabindex="-1" aria-labelledby="modalEliminarTareaLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-plana">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalEliminarTareaLabel">Confirmar eliminación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1">¿Realmente deseas eliminar esta tarea de la lista de tareas vigentes?</p>
+                    <p class="fw-bold mb-0" id="nombreTareaEliminar"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/taskManager.js"></script>
     <script src="js/index.js"></script>
 </body>
