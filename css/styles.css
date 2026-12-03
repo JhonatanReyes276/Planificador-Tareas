@@ -1,9 +1,248 @@
 :root {
-    --gris: #33302C;
+    --bg-principal: #F5F5F0;
+    --bg-tarjeta: #FFFFFF;
+    --borde-suave: #E5E2DC;
+    --color-primario: #D97706;
+    --color-primario-hover: #B45309;
+    --acento-suave-bg: #FEF3C7;
+    --header-card-bg: #FFFBEB;
+    --texto-principal: #1E293B;
+    --texto-secundario: #64748B;
+    --font-principal: 'Merriweather', serif;
+    --font-secundario: 'Oswald', sans-serif;
 }
 
 body {
-    background-color:var(--gris);
-    color: #fff;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-family: var(--font-principal);
+    min-height: 100vh;
 }
 
+.titulo-header {
+    background-color: var(--bg-tarjeta);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.badge-subtitulo {
+    display: inline-block;
+    background-color: var(--acento-suave-bg);
+    color: var(--color-primario-hover);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.nombre {
+    font-family: var(--font-secundario);
+    font-weight: 700;
+    font-size: 2.75rem;
+    color: var(--texto-principal);
+    margin: 0;
+}
+
+.linea-decorativa {
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-primario);
+    border-radius: 2px;
+    margin: 0.75rem auto;
+}
+
+.subtitulo {
+    color: var(--texto-secundario);
+    font-size: 1rem;
+    margin: 0;
+}
+
+#formulario,
+.contenedor-tareas-vigentes {
+    width: 100%;
+    background-color: var(--bg-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(30, 41, 59, 0.05);
+}
+
+.titulo-formulario {
+    font-family: var(--font-secundario);
+}
+
+h4 {
+    font-family: var(--font-secundario);
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.etiqueta-form {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--texto-principal);
+    margin-bottom: 0.35rem;
+}
+
+.campo.form-control {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-principal);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo.form-control:focus {
+    background-color: var(--bg-tarjeta);
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    color: var(--texto-principal);
+}
+
+.campo.form-control::placeholder {
+    color: var(--texto-secundario);
+}
+
+.btn-agregar {
+    background-color: var(--color-primario);
+    border: none;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn-agregar:hover {
+    background-color: var(--color-primario-hover);
+    color: #FFFFFF;
+}
+
+#tarjetas .card {
+    background-color: var(--bg-principal) !important;
+    border: 1px solid var(--borde-suave) !important;
+    color: var(--texto-principal) !important;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+#tarjetas .card-header {
+    background-color: var(--header-card-bg) !important;
+    border-bottom: 1px solid var(--borde-suave) !important;
+    color: var(--color-primario-hover) !important;
+    font-family: var(--font-secundario);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+#tarjetas .card-title {
+    font-family: var(--font-secundario);
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+#tarjetas .card-text {
+    color: var(--texto-principal);
+    font-size: 0.92rem;
+}
+
+#tarjetas .estado-texto {
+    color: var(--color-primario-hover);
+}
+
+#tarjetas .done-button,
+#tarjetas .delete-button {
+    white-space: nowrap;
+    padding: 0.45rem 0.75rem;
+}
+
+#listaFinalizadas .list-group-item {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-principal);
+    border-radius: 0.75rem;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 2px 4px rgba(30, 41, 59, 0.04);
+}
+
+#listaFinalizadas .fw-bold {
+    font-family: var(--font-secundario);
+    color: var(--texto-principal);
+}
+
+#listaFinalizadas p {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+#listaFinalizadas .reopen-button {
+    border-color: var(--borde-suave);
+    color: var(--texto-principal);
+    background-color: var(--bg-principal);
+    font-weight: 500;
+}
+
+#listaFinalizadas .reopen-button:hover {
+    border-color: var(--color-primario);
+    background-color: var(--acento-suave-bg);
+    color: var(--color-primario-hover);
+}
+
+.footer {
+    background-color: var(--bg-tarjeta);
+    border-top: 1px solid var(--borde-suave);
+}
+
+.footer-copy {
+    font-family: var(--font-secundario);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--texto-principal);
+}
+
+.footer-btn {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-principal);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.footer-btn:hover {
+    background-color: var(--acento-suave-bg);
+    border-color: var(--color-primario);
+    color: var(--color-primario-hover);
+}
+
+.modal-plana {
+    background-color: var(--bg-tarjeta);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.15);
+}
+
+.modal-plana .modal-header {
+    background-color: var(--header-card-bg);
+    border-bottom: 1px solid var(--borde-suave);
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+.modal-plana .modal-title {
+    font-family: var(--font-secundario);
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.modal-plana #nombreTareaEliminar {
+    color: var(--color-primario-hover);
+}
+
+.modal-plana .modal-footer {
+    border-top: 1px solid var(--borde-suave);
+}
