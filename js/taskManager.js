@@ -26,7 +26,8 @@ class TaskManager {
                     nombre: task.nombre,
                     descripcion: task.descripcion,
                     limite: task.limite,
-                    estado: task.estado
+                    estado: task.estado,
+                    subtareas: Array.isArray(task.subtareas) ? task.subtareas : []
                 }));
             }
 
@@ -42,7 +43,8 @@ class TaskManager {
             nombre: nombre,
             descripcion: descripcion,
             limite: limite,
-            estado: estado
+            estado: estado,
+            subtareas: []
         };
 
         this.tasks.push(task);
@@ -120,14 +122,19 @@ class TaskManager {
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-4 d-flex justify-content-center align-items-center gap-2 mt-2 mt-md-0">
-                    <button type="button" class="done-button btn btn-success btn-sm">
-                        Finalizada
-                    </button>
-                    <button type="button" class="delete-button btn btn-danger btn-sm" data-task-id="${id}">
-                        Eliminar
-                    </button>
-                </div>
+                <div class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-center gap-1 mt-2 mt-md-0">
+    <button type="button" class="focus-button btn btn-outline-dark btn-sm w-100" data-task-id="${id}">
+        <i class="bi bi-play-circle me-1"></i>Enfocar
+    </button>
+    <div class="d-flex justify-content-center gap-1 w-100">
+        <button type="button" class="done-button btn btn-success btn-sm flex-fill">
+            Finalizada
+        </button>
+        <button type="button" class="delete-button btn btn-danger btn-sm flex-fill" data-task-id="${id}">
+            Eliminar
+        </button>
+    </div>
+</div>
             </div>
         `;
     }
