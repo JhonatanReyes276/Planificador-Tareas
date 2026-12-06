@@ -66,14 +66,52 @@ class TaskManager {
         return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : limite;
     }
 
+    calcularDiasRestantes(limite) {
+        if (!limite) return null;
+        const partes = limite.split('-');
+        if (partes.length !== 3) return null;
+
+        const hoy = new Date();
+        const inicioHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+        const fechaLimite = new Date(
+            Number(partes[0]),
+            Number(partes[1]) - 1,
+            Number(partes[2])
+        );
+
+        const msPorDia = 1000 * 60 * 60 * 24;
+        return Math.round((fechaLimite - inicioHoy) / msPorDia);
+    }
+
+    obtenerIndicadorUrgencia(limite) {
+        const dias = this.calcularDiasRestantes(limite);
+        if (dias === null) {
+            return { clase: 'urgencia-baja', texto: 'Sin fecha' };
+        }
+        if (dias <= 1) {
+            return { clase: 'urgencia-alta', texto: dias < 0 ? 'Vencida' : `Urgente: Queda ${dias} dia` };
+        }
+        if (dias <= 3) {
+            return { clase: 'urgencia-media', texto: `Quedan ${dias} dias` };
+        }
+        return { clase: 'urgencia-baja', texto: `Quedan ${dias} dias` };
+    }
+
     createTaskHtml(id, nombre, descripcion, limite, estado) {
         const fechaFormateada = this.formatearFecha(limite);
+        const urgencia = this.obtenerIndicadorUrgencia(limite);
 
         return `
             <div class="row g-3 align-items-center mb-3" data-task-id="${id}">
                 <div class="col-12 col-md-8">
                     <div class="card text-bg-dark">
-                        <h5 class="card-header">Tarea ${id}</h5>
+                        <h5 class="card-header d-flex justify-content-between align-items-center">
+                            <span>Tarea ${id}</span>
+                            <span class="indicador-urgencia ${urgencia.clase}" title="Tiempo restante hasta la fecha límite">
+                                <span class="indicador-punto"></span>
+                                <span>${urgencia.texto}</span>
+                            </span>
+                        </h5>
                         <div class="card-body">
                             <h5 class="card-title">${nombre}</h5>
                             <p class="card-text mb-1"><strong>Descripción:</strong> ${descripcion}</p>
@@ -112,10 +150,22 @@ class TaskManager {
     render() {
         const seccion = document.querySelector('#tarjetas');
         const listaFinalizadas = document.querySelector('#listaFinalizadas');
+        const filtroSelect = document.querySelector('#filtroPrioridad');
+        const criterioOrden = filtroSelect ? filtroSelect.value : 'urgencia-asc';
 
         if (seccion) {
-            seccion.innerHTML = this.tasks
-                .filter((task) => task.estado !== "FINALIZADA")
+            const tareasVigentes = this.tasks.filter((task) => task.estado !== "FINALIZADA");
+
+            const tareasOrdenadas = [...tareasVigentes].sort((a, b) => {
+                if (criterioOrden === 'defecto') return 0;
+
+                const diasA = this.calcularDiasRestantes(a.limite);
+                const diasB = this.calcularDiasRestantes(b.limite);
+
+                return criterioOrden === 'urgencia-desc' ? diasB - diasA : diasA - diasB;
+            });
+
+            seccion.innerHTML = tareasOrdenadas
                 .map((task) =>
                     this.createTaskHtml(
                         task.id,

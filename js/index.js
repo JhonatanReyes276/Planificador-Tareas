@@ -8,9 +8,25 @@ const modalEliminar = modalEliminarEl ? new bootstrap.Modal(modalEliminarEl) : n
 const btnConfirmarEliminar = document.getElementById('btnConfirmarEliminar');
 const nombreTareaEliminar = document.getElementById('nombreTareaEliminar');
 
+function obtenerFechaHoy() {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${anio}-${mes}-${dia}`;
+}
+
+function configurarFechaMinima() {
+    const inputLimite = document.querySelector('#limite');
+    if (inputLimite) {
+        inputLimite.setAttribute('min', obtenerFechaHoy());
+    }
+}
+
 let taskIdPendienteEliminar = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+    configurarFechaMinima();
     taskManager.cargar();
 });
 
@@ -45,6 +61,7 @@ newTaskForm.addEventListener('submit', function (event) {
 
 function validarFormulario(datos) {
     let mensajeError = "";
+    const fechaHoy = obtenerFechaHoy();
 
     if (datos.nombre === "") {
         mensajeError = "El nombre de la tarea no puede estar vacío";
@@ -52,6 +69,8 @@ function validarFormulario(datos) {
         mensajeError = "La descripción no puede estar vacía";
     } else if (datos.limite === "") {
         mensajeError = "Debes seleccionar una fecha límite para la tarea";
+    } else if (datos.limite < fechaHoy) {
+        mensajeError = "La fecha límite no puede ser una fecha pasada";
     }
 
     if (mensajeError !== "") {
@@ -151,5 +170,12 @@ if (listaFinalizadas) {
             taskManager.guardar();
             taskManager.render();
         }
+    });
+}
+
+const filtroPrioridad = document.querySelector('#filtroPrioridad');
+if (filtroPrioridad) {
+    filtroPrioridad.addEventListener('change', () => {
+        taskManager.render();
     });
 }
