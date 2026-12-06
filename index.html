@@ -18,74 +18,145 @@
 
 <body>
     <main>
-        <header class="titulo-header text-center py-4 mb-2">
-            <span class="badge-subtitulo">Planificador de Tareas</span>
-            <h1 class="nombre">PlanA</h1>
-            <div class="linea-decorativa"></div>
-            <p class="subtitulo">Organiza tu día a día con eficiencia</p>
-        </header>
+        <div id="vistaPlanificador">
+            <header class="titulo-header text-center py-4 mb-2">
+                <span class="badge-subtitulo">Planificador de Tareas</span>
+                <h1 class="nombre">PlanA</h1>
+                <div class="linea-decorativa"></div>
+                <p class="subtitulo">Organiza tu día a día con eficiencia</p>
+            </header>
 
-        <section id="planificador" class="container-fluid py-4 px-3 px-lg-5">
+            <section id="planificador" class="container-fluid py-4 px-3 px-lg-5">
+                <div class="row g-4 align-items-start">
+                    <div class="col-12 col-lg-6">
+                        <form id="formulario" class="p-4" novalidate>
+                            <div class="mb-3">
+                                <h4 class="titulo-formulario">Nueva tarea</h4>
+                                <div id="alerta" class="alert alert-danger d-none alert-dismissible fade show"
+                                    role="alert">
+                                    <strong id="mensajeAlerta">Por favor, completa todos los campos
+                                        correctamente.</strong>
+                                    <button type="button" class="btn-close" onclick="ocultarAlerta()"></button>
+                                </div>
+                                <div class="col-12">
+                                    <label class="etiqueta-form" for="nombre">Nombre</label>
+                                    <input class="campo form-control" type="text" id="nombre" name="nombre"
+                                        placeholder="Nombre de la tarea" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="col-12">
+                                    <label class="etiqueta-form" for="descripcion">Descripción</label>
+                                    <input class="campo form-control" type="text" id="descripcion" name="descripcion"
+                                        placeholder="Contenido de la tarea" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="col-12">
+                                    <label class="etiqueta-form" for="limite">Limite de realización</label>
+                                    <input class="campo form-control" type="date" id="limite" name="limite"
+                                        placeholder="Fecha de entrega de la tarea" required />
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-agregar">Agregar tarea</button>
+                        </form>
+
+                        <div class="mt-4">
+                            <h4>Tareas finalizadas</h4>
+                            <ol class="list-group list-group-numbered" id="listaFinalizadas">
+
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="contenedor-tareas-vigentes p-4 pb-5">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <h4 class="mb-0">Lista de tareas vigentes</h4>
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="filtroPrioridad" class="etiqueta-filtro mb-0">Ordenar:</label>
+                                    <select id="filtroPrioridad" class="form-select form-select-sm filtro-select"
+                                        aria-label="Ordenar tareas por prioridad">
+                                        <option value="defecto">Orden de creación</option>
+                                        <option value="urgencia-asc" selected>Más próxima a vencer</option>
+                                        <option value="urgencia-desc">Más lejana a vencer</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="tarjetas">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <section id="vistaEnfoque" class="container-fluid py-4 px-3 px-lg-5 d-none">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <button type="button" class="btn btn-outline-secondary" id="btnVolverPlanificador">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al planificador
+                </button>
+                <span class="badge-subtitulo mb-0">Modo de enfoque</span>
+            </div>
+
             <div class="row g-4 align-items-start">
                 <div class="col-12 col-lg-6">
-                    <form id="formulario" class="p-4" novalidate>
-                        <div class="mb-3">
-                            <h4 class="titulo-formulario">Nueva tarea</h4>
-                            <div id="alerta" class="alert alert-danger d-none alert-dismissible fade show" role="alert">
-                                <strong id="mensajeAlerta">Por favor, completa todos los campos correctamente.</strong>
-                                <button type="button" class="btn-close" onclick="ocultarAlerta()"></button>
-                            </div>
-                            <div class="col-12">
-                                <label class="etiqueta-form" for="nombre">Nombre</label>
-                                <input class="campo form-control" type="text" id="nombre" name="nombre"
-                                    placeholder="Nombre de la tarea" required />
-                            </div>
+                    <div class="contenedor-enfoque p-4 text-center mb-4">
+                        <p class="text-uppercase small fw-bold mb-1" id="enfoqueFechaLimite"></p>
+                        <h2 class="titulo-enfoque mb-2" id="enfoqueNombreTarea">Nombre de la tarea</h2>
+                        <p class="enfoque-descripcion mb-4" id="enfoqueDescripcionTarea"></p>
+
+                        <div class="reloj-display my-3" id="cronometroDisplay">00:00:00</div>
+
+                        <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+                            <button type="button" class="btn btn-primario-plana" id="btnToggleCronometro">
+                                <i class="bi bi-play-fill me-1"></i>Iniciar
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" id="btnReiniciarCronometro">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contenedor-enfoque p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-music-note-beamed me-2"></i>Ambiente relajante</h5>
+                            <button type="button" class="btn btn-sm btn-primario-plana" id="btnToggleAudio">
+                                <i class="bi bi-volume-up me-1"></i>Reproducir
+                            </button>
                         </div>
 
-                        <div class="mb-3">
-                            <div class="col-12">
-                                <label class="etiqueta-form" for="descripcion">Descripción</label>
-                                <input class="campo form-control" type="text" id="descripcion" name="descripcion"
-                                    placeholder="Contenido de la tarea" />
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-sm-6">
+                                <label for="selectorAmbiente" class="etiqueta-form">Sonido</label>
+                                <select id="selectorAmbiente" class="form-select form-select-sm filtro-select w-100">
+                                    <option value="suave" selected>Brisa cálida (ruido rosa)</option>
+                                    <option value="profundo">Calma profunda (grave)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label for="volumenAmbiente" class="etiqueta-form">Volumen</label>
+                                <input type="range" class="form-range" id="volumenAmbiente" min="0" max="1" step="0.05"
+                                    value="0.35">
                             </div>
                         </div>
-
-                        <div class="mb-3">
-                            <div class="col-12">
-                                <label class="etiqueta-form" for="limite">Limite de realización</label>
-                                <input class="campo form-control" type="date" id="limite" name="limite"
-                                    placeholder="Fecha de entrega de la tarea" required />
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-agregar">Agregar tarea</button>
-                    </form>
-
-                    <div class="mt-4">
-                        <h4>Tareas finalizadas</h4>
-                        <ol class="list-group list-group-numbered" id="listaFinalizadas">
-
-                        </ol>
                     </div>
                 </div>
 
                 <div class="col-12 col-lg-6">
-                    <div class="contenedor-tareas-vigentes p-4 pb-5">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <h4 class="mb-0">Lista de tareas vigentes</h4>
-                            <div class="d-flex align-items-center gap-2">
-                                <label for="filtroPrioridad" class="etiqueta-filtro mb-0">Ordenar:</label>
-                                <select id="filtroPrioridad" class="form-select form-select-sm filtro-select"
-                                    aria-label="Ordenar tareas por prioridad">
-                                    <option value="defecto">Orden de creación</option>
-                                    <option value="urgencia-asc" selected>Más próxima a vencer</option>
-                                    <option value="urgencia-desc">Más lejana a vencer</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div id="tarjetas">
+                    <div class="contenedor-enfoque p-4">
+                        <h4 class="mb-3">Subtareas de la sesión</h4>
 
-                        </div>
+                        <form id="formSubtarea" class="d-flex gap-2 mb-3">
+                            <input type="text" id="inputSubtarea" class="campo form-control"
+                                placeholder="Escribe una subtarea y presiona agregar..." required />
+                            <button type="submit" class="btn btn-primario-plana text-nowrap">Agregar</button>
+                        </form>
+
+                        <ul class="list-group" id="listaSubtareas"></ul>
                     </div>
                 </div>
             </div>
